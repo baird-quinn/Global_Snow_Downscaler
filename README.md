@@ -1,31 +1,23 @@
-# Downscaling snow depth with satellite embeddings
+# Downscaling Snow Depth with Satellite Snow Cover Frequency and Embeddings
 
-A random forest that turns coarse modeled snow depth into fine-grained maps.
+Abstract: []
 
-ERA5-Land gives a modeled snow depth everywhere on Earth, every day, at
-about 9 km — far too coarse to say anything about a particular slope. This
-model learns, from airborne lidar over instrumented basins, how real snow
-departs from that coarse field, and applies the lesson anywhere at **10 m**.
+ECMWF's ERA5-Land climate reanalysis produces 9 km snow depth daily from 1950 to approximately one week from present. 
+This code downscaled that model to 10 meter resolution anywhere the user desires.
 
-It does not predict depth directly. It predicts a *ratio* — observed depth
-divided by ERA5-Land's depth for the same cell and day — and a prediction is
-turned back into a depth by multiplying by ERA5-Land again. That framing is
-what lets a model trained in the Sierra Nevada say something useful about
-Patagonia: the ratio transfers between places far better than an absolute
-depth ever could.
+It does not predict depth directly. It predicts a ratio between the downscaled depth and ERA5-Land.
+the prediction is turned into a depth by multiplying by ERA5-Land. That framing ties the prediction
+directly to the coarse model's volume and allows for generalizability with any input depth.
 
-**Inputs (7).** Five satellite-embedding axes (compact summaries of several
-years of Sentinel-2 appearance, from Google's Satellite Embedding dataset),
-ERA5-Land snow depth for the date, and snow-cover frequency — how often the
-pixel looked snowy in past melt seasons.
+**Inputs (7)** Five axes from Google DeepMind's Satellite Embedding Dataset V1 (A02, A06, A11, A43, A59),
+ERA5-Land snow depth for the date, and Sentinel-2 snow cover frequency (SCF).
 
 ---
 
-## Quickest path: use the trained model, don't retrain it
+## Quickest path: Run the trained model in the GEE code editor
 
-The trained classifiers are published and **world-readable**. You do not need
-this repository's pipeline, or any training data, to use them. In the Earth
-Engine Code Editor:
+The trained classifiers are published as an EarthEngine asset. 
+In the Earth Engine Code Editor:
 
 ```javascript
 var rf = ee.Classifier.load(
@@ -40,17 +32,20 @@ var depth = ratio.multiply(era);   // meters
 |---|---|---|---|
 | `RF/sub_v4all_t100` | 100 | all 7 | the reference model |
 | `RF/sub_v4all_lite_t30` | 30 | all 7 | what the interactive app serves; much faster |
-| `RF/sub_v4all_noscf_t100` | 100 | 6, no snow-cover frequency | where the SCF layer is unavailable or unreliable |
+| `RF/sub_v4all_noscf_t100` | 100 | 6, no SCF for visualizing patterns from just the embeddings |
 | `RF/sub_v4all_lite_noscf_t30` | 30 | 6 | fast, no SCF |
 
-**The recommended way in is `javascript/app_global_snow_depth.js`.** Paste it
-into the Code Editor and run it: it builds the predictors, loads the model,
-and gives you a map with a date picker, with nothing to install. The other
-two apps do snow-cover frequency (`app_s2_scf.js`) and bulk export
-(`app_snow_depth_downloader.js`).
+**The Visualization App: `javascript/app_global_snow_depth.js`.** 
+Paste it into the Code Editor and run it.
 
-From Python, `python/09_predict_polygon.py` does the same thing headlessly
-and writes a GeoTIFF.
+**The Downloader App: `javascript/app_snow_depth_downloader.js`.** 
+Copy of the visualizer with more user-tunable parameters.
+Paste into the Code Editor and run. Follow instructions to download a raster for a specified location and date.
+This saves to your Google Drive and you can download from there.
+
+**The Sentinel-2 NDSI SCF App: `javascript/app_s2_scf.js`.** 
+Copy and paste into the GEE Code Editor and run. 
+Modify parameters, view, and download SCF for specified areas.
 
 ---
 
@@ -173,15 +168,12 @@ locally from your own lidar and predictor stacks.
 - **Snow-cover frequency is hemisphere-dependent.** It counts snowy looks in
   the melt season, so the month window flips south of the equator; see
   `config.example.py`.
-- **ERA5-Land zero is not zero.** Treat anything below about 1 cm as no snow;
+- **ERA5-Land zero is not zero.** Treat anything near zero as no snow;
   the model multiplies by ERA5-Land, so a near-zero coarse depth produces a
   near-zero map regardless of what the ratio says.
-- **The model never predicts bare ground.** It predicts a positive ratio
-  everywhere ERA5-Land has snow, so melted-out areas need a separate
-  threshold rather than being discovered by the model.
 
 ## Data sources
 
-Airborne lidar snow depth: NASA/JPL Airborne Snow Observatory, distributed by
-NSIDC. Satellite embeddings: Google Satellite Embedding V1. Snow depth
+Satellite embeddings: Google Satellite Embedding V1. Snow depth
 reanalysis: ECMWF ERA5-Land. Optical imagery: Copernicus Sentinel-2.
+See scripts and publication for more detail.
