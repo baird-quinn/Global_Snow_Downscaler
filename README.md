@@ -32,7 +32,7 @@ var depth = ratio.multiply(era);   // meters
 |---|---|---|---|
 | `RF/sub_v4all_t100` | 100 | all 7 | the reference model |
 | `RF/sub_v4all_lite_t30` | 30 | all 7 | what the interactive app serves; much faster |
-| `RF/sub_v4all_noscf_t100` | 100 | 6, no SCF for visualizing patterns from just the embeddings |
+| `RF/sub_v4all_noscf_t100` | 100 | 6 | no SCF for visualizing patterns from just the embeddings |
 | `RF/sub_v4all_lite_noscf_t30` | 30 | 6 | fast, no SCF |
 
 **The Visualization App: `javascript/app_global_snow_depth.js`.** 
