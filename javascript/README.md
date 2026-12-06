@@ -1,11 +1,6 @@
 # Earth Engine Code Editor scripts
 
-Paste any of these into <https://code.earthengine.google.com> and press Run.
-Nothing here reads anything from `../python/` — the two halves of this
-repository are independent.
-
-The scripts fall into two groups, and the difference matters before you spend
-time on one.
+Paste any of these three scripts into <https://code.earthengine.google.com> and press Run.
 
 ---
 
@@ -17,10 +12,10 @@ them in. No uploads, no setup, no data of your own.
 | script | what it does |
 |---|---|
 | **`app_global_snow_depth.js`** | **Start here.** The interactive snow-depth map: pick a date and an area, and it builds the predictors, loads the trained model and draws the result. |
-| `app_snow_depth_downloader.js` | Bulk export of the same predictions to Drive, over a date range. |
-| `app_s2_scf.js` | Sentinel-2 snow-cover frequency on its own — the melt-season persistence layer that is one of the model's seven inputs. |
+| `app_snow_depth_downloader.js` | Bulk export of the same predictions to Drive, over a date range. More user-tunability. |
+| `app_s2_scf.js` | Sentinel-2 snow-cover frequency on its own — the melt season frequency layer that is one of the model's seven inputs. |
 
-The trained models they load are published and world-readable:
+The trained models they load are published and world-readable. The 30-tree models load much faster and are able to load larger areas before hitting GEE compute ceilings. sub_v4all_lite_noscf_t30 is the fastest.
 
 ```
 projects/ee-baird-a-quinn/assets/RF/sub_v4all_t100          100 trees, 7 inputs
@@ -54,7 +49,8 @@ public and needs nothing from you.
 
 **The twelve `SCF/Landsat_*` tiles no longer exist even in the original
 project**, so both of these scripts are already broken against the account
-that wrote them. You will hit errors on names of this shape regardless of
+that wrote them. These were previous runs that utilized user-created and uploaded 
+Landsat SCF. You will hit errors on names of this shape regardless of
 what you build:
 
 ```
