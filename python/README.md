@@ -1,5 +1,7 @@
 # The Python pipeline
 
+(This is Claude slop, so take all instructions with a grain of salt)
+
 Training data in, trained model out, snow-depth maps after that. Everything
 here runs from a shell; nothing needs the Earth Engine Code Editor.
 
@@ -177,15 +179,6 @@ between places far better than an absolute depth could.
 Inputs, seven of them: five satellite-embedding axes (compact summaries of
 several years of Sentinel-2 appearance), ERA5-Land snow depth for the date,
 and snow-cover frequency.
-
-Two consequences worth knowing before you read a map:
-
-- **ERA5-Land zero is not zero.** Treat anything below about 1 cm as no snow.
-  The model multiplies by ERA5-Land, so a near-zero coarse depth gives a
-  near-zero map whatever the ratio says.
-- **The model never predicts bare ground.** It returns a positive ratio
-  everywhere ERA5-Land has snow, so melted-out areas need a separate
-  threshold rather than being discovered by the model.
 
 ## Training data
 
