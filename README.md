@@ -63,13 +63,8 @@ javascript/data/training_table_20k.csv
                19,805 training rows, ready to upload as a table asset
 ```
 
-The two halves are independent. Nothing in `javascript/` reads anything from
-`python/`, and vice versa.
-
-Three of the Code Editor scripts run for anyone with an Earth Engine account.
-Two more were the analysis behind the model and point at private assets;
-`javascript/README.md` lists what each one needs and where the equivalent
-data comes from.
+Nothing in `javascript/` depends on anything from
+`python/` and vice versa.
 
 ---
 
@@ -122,8 +117,7 @@ that file ships in `python/`, but the script looks for it at
 `--classifier v2` to use whatever `CLASSIFIER_ASSET_ID` in your config points
 at.
 
-Step 10 exists because the model places snow well but inherits its overall
-magnitude from ERA5-Land, which is biased.
+Step 10 exists because the model places snow well but not reproduce the initial volume from ERA5-Land.
 
 **Step 7 cannot be skipped if you want an Earth Engine model.** The forest
 trains on Google's servers, so the rows have to be there; the pool is far too
@@ -146,8 +140,7 @@ somewhere Earth Engine is not available.
 
 To get the *published* forest out of Earth Engine and into numpy instead, use
 `extract_forest_to_numpy.py`. Earth Engine will not export a trained
-classifier — loading a saved one and asking for its structure returns an empty
-dictionary — so that script rebuilds it from the same rows and the same seed,
+classifier so that script rebuilds it from the same rows and the same seed,
 and measures how far the reconstruction sits from the deployed asset.
 
 ### Training data
