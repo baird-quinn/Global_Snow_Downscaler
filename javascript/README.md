@@ -1,6 +1,6 @@
 # Earth Engine Code Editor scripts
 
-Paste any of these three scripts into <https://code.earthengine.google.com> and press Run.
+Paste any of the three scripts in Group 1 into <https://code.earthengine.google.com> and press Run.
 
 ---
 
