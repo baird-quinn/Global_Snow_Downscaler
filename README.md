@@ -3,9 +3,9 @@
 Abstract: []
 
 ECMWF's ERA5-Land climate reanalysis produces 9 km snow depth daily from 1950 to approximately one week from present. 
-This code downscaled that model to 10 meter resolution anywhere the user desires.
+This code downscales that model to 10 meter resolution anywhere and anytime the user selects.
 
-It does not predict depth directly. It predicts a ratio between the downscaled depth and ERA5-Land.
+It does not predict depth directly. Instead, it predicts a ratio between the downscaled depth and ERA5-Land.
 the prediction is turned into a depth by multiplying by ERA5-Land. That framing ties the prediction
 directly to the coarse model's volume and allows for generalizability with any input depth.
 
@@ -43,7 +43,7 @@ var depth = ratio.multiply(era);   // meters
 | asset | trees | inputs | use |
 |---|---|---|---|
 | `RF/sub_v4all_t100` | 100 | all 7 | the reference model |
-| `RF/sub_v4all_lite_t30` | 30 | all 7 | what the interactive app serves; much faster |
+| `RF/sub_v4all_lite_t30` | 30 | all 7 | what the interactive app displays; much faster with only a few % loss across validation data |
 | `RF/sub_v4all_noscf_t100` | 100 | 6 | no SCF for visualizing patterns from just the embeddings |
 | `RF/sub_v4all_lite_noscf_t30` | 30 | 6 | fast, no SCF |
 
